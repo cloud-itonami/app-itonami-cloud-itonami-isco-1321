@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-132-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco1321",
+  "ontologySha256": "9c97da8fe5069d7ab8b464485237717b00f6b1705b6ad1ff0e374fd7f0123ae6",
+  "ontologyMetadataSha256": "37300a0b2df682a8804bc34438bb49471f2105b3bcb7e1fc36f01b8b74822c97",
+  "sdkTreeSha256": "113c70132e18b75ce471c9e905c61812e1a77451c684a330c18fdcbf9e990049",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "98c09c9855b5e6f3a6392aa7d5c40d842f6b568f6a22d750026c043073de76f1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "34c3c44e5a860d6cdad4d183a5f0cfc155f48e2ecb75f548d7fc2e09972fbdd0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "af93d94ec283ce58daf4c52218679040550e20100bd490f6bb0823078bdfe294"
+    },
+    {
+      "path": "sdk/ontology/actions/assignRobotToPhase.ts",
+      "sha256": "26c0fc49bfddf0478f1489720463b5c8890e33623f85faa5a794bdc8f90115c1"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateProductionRun.ts",
+      "sha256": "4c65a4100e7d1a648c1a439df67c46d2e6b198841521e8f52d1f9d58dba5e544"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernorDirective.ts",
+      "sha256": "acf56e61d77b34355497b493265d0efdffe889ffd727c4dd229565a714fdac6c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordQualityCheck.ts",
+      "sha256": "7a2ac16132ddbe5f094b7b26235801d95bd12c8e676594422042fcd92e23942e"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyOperatorIdentity.ts",
+      "sha256": "eb96e07a3724eea7519b513e5cd371663af005c626c3b6b3ae100941b4aea3b2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ecc0d59bb520bcc7b4b93e2baa0e227e3939061e141528f3c514ad844739136a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "36473b693bece4f4742738fe9a74d10c280049e78a2013150da7d984d88bf1df"
+    },
+    {
+      "path": "sdk/ontology/objects/FloorGovernorDirective.ts",
+      "sha256": "daa890232ef2817d5d20813fbcd01c162b63744c8e0096313333c7a7c05ce4a9"
+    },
+    {
+      "path": "sdk/ontology/objects/ManufacturingPhase.ts",
+      "sha256": "5de6e9e0bb52493445609fa0209e1b565a18380212b001a219e71269f7fc459d"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorIdentity.ts",
+      "sha256": "f6b9846e4278049c3f27ca8a43b952535028beffa809ac7378893ccb31bc2c18"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionRun.ts",
+      "sha256": "31cec561e52f3a3f84bd39d77c002b397f38dfd1a070c2859ccbcbaf7a335d19"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityCheckRecord.ts",
+      "sha256": "bc29eca36b9c00c0eaa4bb16e2ba4a459b8789ee8e0cc518681c382963962562"
+    },
+    {
+      "path": "sdk/ontology/objects/ShopFloorRobot.ts",
+      "sha256": "2a0ca5f44708316e57b975eda01753382a8d730c9d4706eecd98826cd0e07260"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
