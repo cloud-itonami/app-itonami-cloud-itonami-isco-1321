@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-1321" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-132-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.manufacturingfloormanagement" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco1321" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco1321" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Manufacturing Floor Management" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 1321 (Manufacturing Managers): plan production runs, assign a shop-floor robot to material-handling and assembly-assist tasks, and quality-check output under an independent Manufa" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/manufacturing-floor-management-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-1321 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-1321: cloud-itonami-isco-1321" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco1321ToRepositoryAnchor",
+    "fromObject": "Isco1321SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco1321ToCanonicalParent",
+    "fromObject": "Isco1321SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-1321-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProductionRun": "runId",
-  "ShopFloorRobot": "robotId",
-  "ManufacturingPhase": "phaseId",
-  "QualityCheckRecord": "checkId",
-  "FloorGovernorDirective": "directiveId",
-  "OperatorIdentity": "operatorId"
+  "Isco1321SchemeEntry": "schemeEntryId",
+  "Isco1321ConceptNode": "conceptNodeId",
+  "Isco1321CrosswalkEdge": "crosswalkEdgeId",
+  "Isco1321Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "initiate-production-run": {
-    "objectType": "ProductionRun",
-    "primaryKey": "runId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco1321SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "assign-robot-to-phase": {
-    "objectType": "ShopFloorRobot",
-    "primaryKey": "robotId"
+  "register-concept-node": {
+    "objectType": "Isco1321ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-quality-check": {
-    "objectType": "QualityCheckRecord",
-    "primaryKey": "checkId"
-  },
-  "issue-governor-directive": {
-    "objectType": "FloorGovernorDirective",
-    "primaryKey": "directiveId"
-  },
-  "verify-operator-identity": {
-    "objectType": "OperatorIdentity",
-    "primaryKey": "operatorId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco1321CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

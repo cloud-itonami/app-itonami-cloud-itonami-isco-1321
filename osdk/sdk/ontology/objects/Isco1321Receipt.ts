@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManufacturingPhase } from './ManufacturingPhase.js';
-import type { ShopFloorRobot } from './ShopFloorRobot.js';
-import type { QualityCheckRecord } from './QualityCheckRecord.js';
-import type { OperatorIdentity } from './OperatorIdentity.js';
+import type { Isco1321SchemeEntry } from './Isco1321SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionRun {
+export namespace Isco1321Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorId'
-    | 'plannedQuantity'
-    | 'productCode'
-    | 'robotId'
-    | 'runId'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operator: $SingleLinkAccessor<OperatorIdentity>;
-    readonly phases: ManufacturingPhase.ObjectSet;
-    readonly qualityChecks: QualityCheckRecord.ObjectSet;
-    readonly robot: $SingleLinkAccessor<ShopFloorRobot>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1321SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,51 +70,39 @@ export namespace ProductionRun {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedQuantity'
+     *   display name: 'ReceiptId'
      */
-    readonly plannedQuantity: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProductCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RootCid'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly runId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'StorageBackend'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScheduledStart'
-     */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,38 +115,44 @@ export namespace ProductionRun {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionRun, ProductionRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1321Receipt, Isco1321Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
-  > = $Osdk.Instance<ProductionRun, OPTIONS, K>;
+    K extends keyof Isco1321Receipt.Props = keyof Isco1321Receipt.Props,
+  > = $Osdk.Instance<Isco1321Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
+    K extends keyof Isco1321Receipt.Props = keyof Isco1321Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionRun extends $ObjectTypeDefinition {
+export interface Isco1321Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco1321Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionRun.ObjectSet;
-    props: ProductionRun.Props;
-    linksType: ProductionRun.Links;
-    strictProps: ProductionRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'ProductionRun';
-    description: 'A planned manufacturing run on the shop floor, scoped to a product and a time window.';
-    displayName: 'Production Run';
+    objectSet: Isco1321Receipt.ObjectSet;
+    props: Isco1321Receipt.Props;
+    linksType: Isco1321Receipt.Links;
+    strictProps: Isco1321Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1321Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1321.';
+    displayName: 'ISCO-1321 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,21 +160,24 @@ export interface ProductionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operator: $ObjectMetadata.Link<OperatorIdentity, false>;
-      phases: $ObjectMetadata.Link<ManufacturingPhase, true>;
-      qualityChecks: $ObjectMetadata.Link<QualityCheckRecord, true>;
-      robot: $ObjectMetadata.Link<ShopFloorRobot, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1321SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,51 +205,39 @@ export interface ProductionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedQuantity'
+       *   display name: 'ReceiptId'
        */
-      plannedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      productCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RootCid'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'SchemeEntryId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'StorageBackend'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScheduledStart'
-       */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,22 +250,28 @@ export interface ProductionRun extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionRun';
+    rid: 'ri.Isco1321Receipt';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionRun = {
+export const Isco1321Receipt = {
   type: 'object',
-  apiName: 'ProductionRun',
+  apiName: 'Isco1321Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionRun',
+    rid: 'ri.Isco1321Receipt',
   },
-} satisfies ProductionRun & { internalDoNotUseMetadata: { rid: string } } as ProductionRun;
+} satisfies Isco1321Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1321Receipt;
