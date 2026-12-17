@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRun } from './ProductionRun.js';
+import type { Isco1321ConceptNode } from './Isco1321ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShopFloorRobot {
+export namespace Isco1321CrosswalkEdge {
   export type PropertyKeys =
-    | 'batteryLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastCalibration'
-    | 'robotId'
-    | 'robotModel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRuns: ProductionRun.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1321ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryLevel: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,27 +82,33 @@ export namespace ShopFloorRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibration: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotModel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotModel: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace ShopFloorRobot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShopFloorRobot, ShopFloorRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1321CrosswalkEdge, Isco1321CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShopFloorRobot.Props = keyof ShopFloorRobot.Props,
-  > = $Osdk.Instance<ShopFloorRobot, OPTIONS, K>;
+    K extends keyof Isco1321CrosswalkEdge.Props = keyof Isco1321CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1321CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShopFloorRobot.Props = keyof ShopFloorRobot.Props,
+    K extends keyof Isco1321CrosswalkEdge.Props = keyof Isco1321CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShopFloorRobot extends $ObjectTypeDefinition {
+export interface Isco1321CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShopFloorRobot';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isco1321CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShopFloorRobot.ObjectSet;
-    props: ShopFloorRobot.Props;
-    linksType: ShopFloorRobot.Links;
-    strictProps: ShopFloorRobot.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'ShopFloorRobot';
-    description: 'An autonomous shop-floor robot capable of material handling, assembly assist, and quality scanning.';
-    displayName: 'Shop-Floor Robot';
+    objectSet: Isco1321CrosswalkEdge.ObjectSet;
+    props: Isco1321CrosswalkEdge.Props;
+    linksType: Isco1321CrosswalkEdge.Links;
+    strictProps: Isco1321CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1321CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1321 concepts to external registries.';
+    displayName: 'ISCO-1321 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,42 @@ export interface ShopFloorRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRuns: $ObjectMetadata.Link<ProductionRun, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1321ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +217,33 @@ export interface ShopFloorRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibration'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotModel'
+       *   display name: 'TargetConceptCode'
        */
-      robotModel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface ShopFloorRobot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ShopFloorRobot';
+    rid: 'ri.Isco1321CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShopFloorRobot = {
+export const Isco1321CrosswalkEdge = {
   type: 'object',
-  apiName: 'ShopFloorRobot',
+  apiName: 'Isco1321CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShopFloorRobot',
+    rid: 'ri.Isco1321CrosswalkEdge',
   },
-} satisfies ShopFloorRobot & { internalDoNotUseMetadata: { rid: string } } as ShopFloorRobot;
+} satisfies Isco1321CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1321CrosswalkEdge;
